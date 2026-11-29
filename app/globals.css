@@ -156,10 +156,10 @@ button { cursor: pointer; }
 .events-track {
   display: flex;
   width: max-content;
-  gap: 48px;
-  font-size: 22px;
+  gap: 64px;
+  font-size: clamp(36px, 5vw, 72px);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.1;
   letter-spacing: -0.02em;
   white-space: nowrap;
   animation: events-scroll 22s linear infinite;
@@ -168,9 +168,6 @@ button { cursor: pointer; }
 @keyframes events-scroll {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
-}
-@media (max-width: 767px) {
-  .events-track { font-size: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .events-track { animation: none; }
