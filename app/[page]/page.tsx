@@ -1,9 +1,10 @@
 import { notFound } from "next/navigation";
+import { settings } from "@/lib/data";
 
 const pages: Record<string, { title: string; body: string }> = {
-  about: { title: "About", body: "Dug Press adalah penerbit independen dan toko buku online yang berfokus pada desain dan budaya visual. Kami memproduksi dan mengkurasi koleksi buku dari seluruh dunia." },
-  contact: { title: "Contact", body: "Email: halo@dugpress.id — Kami membalas dalam 1–2 hari kerja." },
-  distribution: { title: "Distribution", body: "Tertarik menjual buku Dug Press di toko Anda? Hubungi wholesale@dugpress.id." },
+  about: { title: "About", body: settings.brandStatement },
+  contact: { title: "Contact", body: `Email: ${settings.contactEmail} — Kami membalas dalam 1–2 hari kerja.` },
+  distribution: { title: "Distribution", body: `Tertarik menjual buku Dug Press di toko Anda? Hubungi ${settings.wholesaleEmail}.` },
   terms: { title: "Terms", body: "Syarat & ketentuan pembelian, pengiriman, dan pengembalian barang di Dug Press." },
 };
 

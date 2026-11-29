@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ProductSection } from "@/components/ProductSection";
 import HeroSlider from "@/components/HeroSlider";
-import { allBooks, dugPressBooks, hero, merch, news, sampleSale, vouchers } from "@/lib/data";
+import { allBooks, dugPressBooks, hero, merch, news, sampleSale, settings, vouchers } from "@/lib/data";
 
 export default function Home() {
   return (
@@ -17,10 +17,7 @@ export default function Home() {
       <ProductSection title="All Books" products={allBooks} href="/collections/all-books" limit={18} />
 
       {/* Brand statement */}
-      <p className="statement wrap">
-        Dug Press adalah penerbit independen dan toko buku online yang berfokus pada desain dan budaya
-        visual. Kami memproduksi dan mengkurasi koleksi buku dari seluruh dunia.
-      </p>
+      <p className="statement wrap">{settings.brandStatement}</p>
 
       {/* News */}
       <section className="wrap">

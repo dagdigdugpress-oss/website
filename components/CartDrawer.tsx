@@ -4,10 +4,9 @@ import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import ProductMedia from "./ProductMedia";
 import { useCart } from "./CartProvider";
-import { formatPrice, getProduct } from "@/lib/data";
+import { formatPrice, getProduct, settings } from "@/lib/data";
 
-// Ganti dengan nomor WhatsApp admin D.U.G (format internasional tanpa +, mis. 6281234567890)
-const ADMIN_WA = "6281234567890";
+const ADMIN_WA = settings.adminWhatsapp || "6281234567890";
 const WEB3FORMS_KEY = "214f7577-a079-430e-9dfe-59ad0236436f";
 
 type Step = "cart" | "checkout" | "success";

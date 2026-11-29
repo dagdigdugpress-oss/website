@@ -20,8 +20,8 @@ export default async function NewsPost({ params }: { params: Promise<{ slug: str
         <p style={{ margin: "0 0 12px", color: "var(--color-muted)" }}>{post.date}</p>
         <h1>{post.title}</h1>
         <p className="pdp-desc">
-          Cerita terbaru dari studio dan toko Dug Press. Konten berita nantinya bisa dikelola lewat MDX atau
-          Sanity CMS.
+          {post.content ||
+            "Cerita terbaru dari studio dan toko Dug Press."}
         </p>
         <Link href="/news" className="pill">← Semua berita</Link>
       </div>

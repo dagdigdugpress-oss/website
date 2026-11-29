@@ -4,11 +4,21 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Newsletter from "@/components/Newsletter";
 import { CartProvider } from "@/components/CartProvider";
+import { seo } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Dug Press — Penerbit & Toko Buku Desain",
-  description:
-    "Dug Press adalah penerbit independen dan toko buku online yang berfokus pada desain dan budaya visual.",
+  title: {
+    default: seo.siteTitle,
+    template: seo.titleTemplate || "%s — Dug Press",
+  },
+  description: seo.metaDescription,
+  keywords: seo.keywords,
+  openGraph: {
+    title: seo.siteTitle,
+    description: seo.metaDescription,
+    images: seo.ogImage ? [seo.ogImage] : undefined,
+  },
+  robots: seo.robotsIndex ? { index: true, follow: true } : { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
