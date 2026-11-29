@@ -57,19 +57,30 @@ export const settings = siteContent.settings;
 export const seo = siteContent.seo;
 export const hero = siteContent.hero as HeroSlot[];
 
-export const allBooks = siteContent.collections["all-books"] as Product[];
+const rawAllBooks = siteContent.collections["all-books"] as Product[];
 export const dugPressBooks = siteContent.collections["dug-press-books"] as Product[];
+const seenAllBooks = new Set(rawAllBooks.map((p) => p.handle));
+export const allBooks: Product[] = [
+  ...rawAllBooks,
+  ...dugPressBooks.filter((p) => !seenAllBooks.has(p.handle)),
+];
+
 export const vouchers = siteContent.collections.vouchers as Product[];
 export const merch = siteContent.collections.merch as Product[];
 export const sampleSale = siteContent.collections["sample-sale"] as Product[];
 
-export const allProducts: Product[] = [
+const uniqueByHandle = (list: Product[]) => {
+  const seen = new Set<string>();
+  return list.filter((p) => (seen.has(p.handle) ? false : (seen.add(p.handle), true)));
+};
+
+export const allProducts: Product[] = uniqueByHandle([
   ...allBooks,
   ...dugPressBooks,
   ...vouchers,
   ...merch,
   ...sampleSale,
-];
+]);
 
 export const getProduct = (handle: string) =>
   allProducts.find((p) => p.handle === handle);
