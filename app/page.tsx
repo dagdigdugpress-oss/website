@@ -2,9 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ProductSection } from "@/components/ProductSection";
 import HeroSlider from "@/components/HeroSlider";
-import { allBooks, hero, merch, news, settings } from "@/lib/data";
+import { allBooks, hero, merch, news, settings, upcomingEvents } from "@/lib/data";
 
 export default function Home() {
+  const showEvents = Boolean(upcomingEvents?.enabled && upcomingEvents.text?.trim());
   return (
     <>
       {/* Hero */}
@@ -13,6 +14,20 @@ export default function Home() {
           <HeroSlider key={h.href} {...h} priority delay={idx * 2000} />
         ))}
       </section>
+
+      {showEvents && upcomingEvents && (
+        <section className="events-section wrap" aria-label={upcomingEvents.title || "Upcoming Events"}>
+          <h2 className="section-title">{upcomingEvents.title || "Upcoming Events"}</h2>
+          <div className="events-marquee">
+            <div className="events-track">
+              <span>{upcomingEvents.text}</span>
+              <span aria-hidden="true">{upcomingEvents.text}</span>
+              <span aria-hidden="true">{upcomingEvents.text}</span>
+              <span aria-hidden="true">{upcomingEvents.text}</span>
+            </div>
+          </div>
+        </section>
+      )}
 
       <ProductSection title="All Books" products={allBooks} href="/collections/all-books" limit={18} />
 

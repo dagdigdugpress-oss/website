@@ -50,12 +50,19 @@ export type HeroSlot = {
   images: { src: string; alt: string }[];
 };
 
+export type UpcomingEvents = {
+  enabled: boolean;
+  title: string;
+  text: string;
+};
+
 export const formatPrice = (n: number) =>
   "Rp " + new Intl.NumberFormat("id-ID").format(n);
 
 export const settings = siteContent.settings;
 export const seo = siteContent.seo;
 export const hero = siteContent.hero as HeroSlot[];
+export const upcomingEvents = (siteContent as { upcomingEvents?: UpcomingEvents }).upcomingEvents;
 
 const rawAllBooks = siteContent.collections["all-books"] as Product[];
 export const dugPressBooks = siteContent.collections["dug-press-books"] as Product[];

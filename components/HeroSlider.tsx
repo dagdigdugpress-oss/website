@@ -49,9 +49,8 @@ export default function HeroSlider({ href, caption, images, interval = 4000, del
           ))}
         </div>
       </Link>
-      <div className="hero-foot">
-        <Link href={href} className="hero-caption">{caption}</Link>
-        {images.length > 1 && (
+      {images.length > 1 && (
+        <div className="hero-foot">
           <div className="hero-dots">
             {images.map((img, idx) => (
               <button
@@ -62,8 +61,8 @@ export default function HeroSlider({ href, caption, images, interval = 4000, del
               />
             ))}
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }
