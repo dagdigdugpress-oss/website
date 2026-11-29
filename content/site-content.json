@@ -56,6 +56,19 @@
   "collections": {
     "all-books": [
       {
+        "handle": "mixed-signals",
+        "title": "MIXED SIGNALS",
+        "price": 250000,
+        "description": "Buku pilihan tim kurator Dug Press. Dicetak dengan kualitas tinggi, cocok untuk desainer, ilustrator, dan pecinta budaya visual.",
+        "image": "/images/zine-mint-dengan-taburan-konfeti.png",
+        "cover": {
+          "bg": "#1a1a1a",
+          "fg": "#ffffff",
+          "label": "MIXED SIGNAL",
+          "variant": "type"
+        }
+      },
+      {
         "handle": "unfinished-things",
         "title": "UNFINISHED THINGS",
         "price": 250000,
