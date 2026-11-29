@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Newsletter from "@/components/Newsletter";
 import { CartProvider } from "@/components/CartProvider";
+import { ScrollController } from "@/components/ScrollEffects";
 import { seo } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="id">
       <body>
         <CartProvider>
+          <ScrollController />
           <Header />
           <main>{children}</main>
           <Newsletter />

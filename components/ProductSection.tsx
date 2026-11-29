@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ProductMedia from "./ProductMedia";
+import { ScrollReveal } from "./ScrollEffects";
 import { formatPrice, type Product } from "@/lib/data";
 
 export function ProductCard({ product }: { product: Product }) {
@@ -32,20 +33,24 @@ export function ProductSection({
 }) {
   const list = limit ? products.slice(0, limit) : products;
   return (
-    <section className="section wrap">
-      <div className="section-head">
-        <h2 className="section-title">{title}</h2>
-        {href && (
-          <Link href={href} className="pill">
-            View all
-          </Link>
-        )}
-      </div>
-      <div className="product-grid">
-        {list.map((p) => (
-          <ProductCard key={p.handle} product={p} />
-        ))}
-      </div>
-    </section>
+    <ScrollReveal>
+      <section className="section wrap">
+        <div className="section-head">
+          <h2 className="section-title">{title}</h2>
+          {href && (
+            <Link href={href} className="pill">
+              View all
+            </Link>
+          )}
+        </div>
+        <div className="product-grid">
+          {list.map((p, idx) => (
+            <ScrollReveal key={p.handle} delay={(idx % 6) * 50}>
+              <ProductCard product={p} />
+            </ScrollReveal>
+          ))}
+        </div>
+      </section>
+    </ScrollReveal>
   );
 }

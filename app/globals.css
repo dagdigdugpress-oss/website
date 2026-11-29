@@ -119,7 +119,11 @@ button { cursor: pointer; }
 .hero-item { display: block; }
 .hero-item:hover { text-decoration: none; }
 .hero-media { position: relative; aspect-ratio: 4 / 5; background: var(--color-card-bg); overflow: hidden; }
-.hero-media img { object-fit: cover; }
+.hero-media img {
+  object-fit: cover;
+  transform: translate3d(0, var(--hero-parallax, 0px), 0) scale(1.08);
+  will-change: transform;
+}
 .hero-link { display: block; }
 .hero-slide { opacity: 0; transition: opacity 900ms ease-in-out; }
 .hero-slide.active { opacity: 1; }
@@ -340,6 +344,75 @@ button { cursor: pointer; }
 }
 .btn-block:hover:not(:disabled) { background: #fff; color: var(--color-text); }
 .btn-block:disabled { background: #e5e5e5; border-color: #e5e5e5; color: var(--color-muted); cursor: not-allowed; }
+
+/* ---------- Scroll animations (reveal, progress, sticky) ---------- */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--color-accent-line);
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-progress, 0));
+  z-index: 60;
+  pointer-events: none;
+}
+
+html[data-scrolled="true"] .site-header {
+  border-bottom: 1px solid #ececec;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.statement-sticky-wrap {
+  margin-top: 100px;
+  margin-bottom: 70px;
+}
+.statement-sticky-wrap .statement {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+@media (min-width: 1024px) {
+  .statement-sticky-wrap {
+    min-height: 135vh;
+    position: relative;
+  }
+  .statement-sticky {
+    position: sticky;
+    top: 28vh;
+  }
+  .statement-linked {
+    transform: translate3d(0, calc((0.5 - var(--stmt-progress, 0.5)) * 28px), 0)
+      scale(calc(0.95 + (1 - var(--stmt-progress, 0.5)) * 0.05));
+    opacity: calc(1 - (var(--stmt-progress, 0) * 0.25));
+    transition: transform 80ms linear, opacity 80ms linear;
+    transform-origin: left center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .hero-media img,
+  .statement-linked {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
 
 /* ---------- Cart drawer ---------- */
 .cart-items { flex: 1; overflow-y: auto; display: grid; align-content: start; gap: 16px; }
