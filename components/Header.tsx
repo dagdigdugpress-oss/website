@@ -35,10 +35,7 @@ const Icon = {
 
 const menu = [
   { href: "/collections/all-books", label: "All Books" },
-  { href: "/collections/dug-press-books", label: "Dug Press Books" },
   { href: "/collections/merch", label: "Merch" },
-  { href: "/collections/vouchers", label: "Vouchers" },
-  { href: "/collections/sample-sale", label: "Sample Sale" },
   { href: "/news", label: "News" },
 ];
 

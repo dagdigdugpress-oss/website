@@ -8,10 +8,7 @@ export default function Footer() {
           <h3>Shop</h3>
           <ul>
             <li><Link href="/collections/all-books">All Books</Link></li>
-            <li><Link href="/collections/dug-press-books">Dug Press Books</Link></li>
             <li><Link href="/collections/merch">Merch</Link></li>
-            <li><Link href="/collections/vouchers">Vouchers</Link></li>
-            <li><Link href="/collections/sample-sale">Sample Sale</Link></li>
           </ul>
         </div>
         <div>

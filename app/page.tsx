@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ProductSection } from "@/components/ProductSection";
 import HeroSlider from "@/components/HeroSlider";
-import { allBooks, dugPressBooks, hero, merch, news, sampleSale, settings, vouchers } from "@/lib/data";
+import { allBooks, hero, merch, news, settings } from "@/lib/data";
 
 export default function Home() {
   return (
@@ -38,10 +38,7 @@ export default function Home() {
         </div>
       </section>
 
-      <ProductSection title="Dug Press Books" products={dugPressBooks} href="/collections/dug-press-books" />
-      <ProductSection title="Vouchers" products={vouchers} href="/collections/vouchers" />
       <ProductSection title="Merch" products={merch} href="/collections/merch" />
-      <ProductSection title="Sample Sale" products={sampleSale} href="/collections/sample-sale" />
     </>
   );
 }
