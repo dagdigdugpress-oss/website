@@ -55,21 +55,7 @@
   ],
   "collections": {
     "all-books": [],
-    "dug-press-books": [
-      {
-        "handle": "unfinished-things",
-        "title": "UNFINISHED THINGS",
-        "price": 250000,
-        "description": "Buku pilihan tim kurator Dug Press. Dicetak dengan kualitas tinggi, cocok untuk desainer, ilustrator, dan pecinta budaya visual.",
-        "image": "/images/buku-zine-rewind-lucid-fragments.png",
-        "cover": {
-          "bg": "#1a1a1a",
-          "fg": "#ffffff",
-          "label": "UNFINISHED T",
-          "variant": "type"
-        }
-      }
-    ],
+    "dug-press-books": [],
     "vouchers": [],
     "merch": [],
     "sample-sale": []
