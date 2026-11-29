@@ -147,5 +147,10 @@
       "status": "published",
       "content": "Cerita terbaru dari studio dan toko Dug Press."
     }
-  ]
+  ],
+  "upcomingEvents": {
+    "enabled": true,
+    "title": "Upcoming Events",
+    "text": "ZINE Fest Tokyo & ZINE Festa Typo. Tokyo, Jepang — 9 Januari 2027 - Oxford Fine Press Book Fair. Oxford, Inggris — 1–2 Mei 2027"
+  }
 }
