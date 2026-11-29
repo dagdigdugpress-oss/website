@@ -162,7 +162,7 @@ button { cursor: pointer; }
   line-height: 1.1;
   letter-spacing: -0.02em;
   white-space: nowrap;
-  animation: events-scroll 22s linear infinite;
+  animation: events-scroll 60s linear infinite;
 }
 .events-marquee:hover .events-track { animation-play-state: paused; }
 @keyframes events-scroll {
