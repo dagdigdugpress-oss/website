@@ -528,6 +528,16 @@ html[data-scrolled="true"] .site-header {
 .article-body a:hover { text-decoration: underline; }
 .article-body img { display: block; width: 100%; height: auto; margin: 1.8em 0; }
 .article-body hr { border: 0; border-top: 1px solid #e5e5e5; margin: 2.2em 0; }
+.article-gallery {
+  max-width: 760px; margin: 28px auto 0;
+  display: grid; grid-template-columns: 1fr; gap: 10px;
+}
+@media (min-width: 640px) { .article-gallery { grid-template-columns: repeat(2, 1fr); } }
+.article-gallery-item {
+  position: relative; aspect-ratio: 4 / 3;
+  background: var(--color-card-bg); overflow: hidden;
+}
+.article-gallery-item img { object-fit: cover; }
 .article-tags {
   max-width: 760px; margin: 28px auto 0;
   display: flex; flex-wrap: wrap; gap: 8px;

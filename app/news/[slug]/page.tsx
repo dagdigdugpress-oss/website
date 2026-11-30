@@ -67,6 +67,21 @@ export default async function NewsPostPage({ params }: { params: Promise<{ slug:
         dangerouslySetInnerHTML={{ __html: html }}
       />
 
+      {post.gallery && post.gallery.length > 0 && (
+        <div className="article-gallery">
+          {post.gallery.map((src, idx) => (
+            <div key={`${src}-${idx}`} className="article-gallery-item">
+              <Image
+                src={src}
+                alt={`${post.title} — foto ${idx + 1}`}
+                fill
+                sizes="(min-width:768px) 380px, 100vw"
+              />
+            </div>
+          ))}
+        </div>
+      )}
+
       {post.tags && post.tags.length > 0 && (
         <div className="article-tags">
           {post.tags.map((t) => (

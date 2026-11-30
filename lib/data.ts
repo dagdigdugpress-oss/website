@@ -38,6 +38,7 @@ export type NewsPost = {
   title: string;
   date: string;
   image: string;
+  gallery?: string[];
   status?: "published" | "draft";
   author?: string;
   category?: string;
