@@ -7,6 +7,9 @@ import { useCart } from "./CartProvider";
 import { formatPrice, getProduct, settings } from "@/lib/data";
 
 const ADMIN_WA = settings.adminWhatsapp || "6281234567890";
+const BANK_NAME = (settings as { bankName?: string }).bankName || "BCA";
+const BANK_ACCOUNT = (settings as { bankAccount?: string }).bankAccount || "1234567890";
+const BANK_HOLDER = (settings as { bankHolder?: string }).bankHolder || "Dug Press";
 const WEB3FORMS_KEY = "214f7577-a079-430e-9dfe-59ad0236436f";
 
 type Step = "cart" | "checkout" | "success";
@@ -15,6 +18,7 @@ type LastOrder = {
   address: string;
   itemsText: string;
   totalFormatted: string;
+  proofName: string;
 };
 
 const CloseIcon = (
@@ -30,6 +34,9 @@ export default function CartDrawer({ onClose }: { onClose: () => void }) {
   const [whatsapp, setWhatsapp] = useState("");
   const [address, setAddress] = useState("");
   const [note, setNote] = useState("");
+  const [proofFile, setProofFile] = useState<File | null>(null);
+  const [proofPreview, setProofPreview] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [lastOrder, setLastOrder] = useState<LastOrder | null>(null);
@@ -62,8 +69,8 @@ export default function CartDrawer({ onClose }: { onClose: () => void }) {
     const cleanAddr = address.trim();
     const cleanNote = note.trim();
 
-    if (!cleanName || !cleanWa || !cleanAddr) {
-      setError("Mohon lengkapi Nama Lengkap, Nomor WhatsApp, dan Alamat Pengiriman.");
+    if (!cleanName || !cleanWa || !cleanAddr || !proofFile) {
+      setError("Mohon lengkapi Nama Lengkap, Nomor WhatsApp, Alamat Pengiriman, dan upload Bukti Pembayaran.");
       return;
     }
 
@@ -75,41 +82,92 @@ export default function CartDrawer({ onClose }: { onClose: () => void }) {
     setLoading(true);
 
     try {
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_KEY,
-          subject: `Pesanan Baru D.U.G - ${cleanName}`,
-          from_name: "D.U.G Web Store",
-          Nama_Pembeli: cleanName,
-          Nomor_WhatsApp: cleanWa,
-          Alamat_Pengiriman: cleanAddr,
-          Catatan: cleanNote || "-",
-          Detail_Pesanan: detailPesanan,
-          Total_Bayar: totalFormatted,
-        }),
-      });
+      // 1. Kirim pesanan + foto bukti pembayaran ke Email via Web3Forms
+      const formData = new FormData();
+      formData.append("access_key", WEB3FORMS_KEY);
+      formData.append("subject", `Pesanan Baru D.U.G - ${cleanName}`);
+      formData.append("from_name", "D.U.G Web Store");
+      formData.append("Nama_Pembeli", cleanName);
+      formData.append("Nomor_WhatsApp", cleanWa);
+      formData.append("Alamat_Pengiriman", cleanAddr);
+      formData.append("Catatan", cleanNote || "-");
+      formData.append("Detail_Pesanan", detailPesanan);
+      formData.append("Total_Bayar", totalFormatted);
+      formData.append("Rekening_Tujuan", `${BANK_NAME} ${BANK_ACCOUNT} a.n. ${BANK_HOLDER}`);
+      formData.append("Bukti_Pembayaran", proofFile.name);
+      formData.append("attachment", proofFile);
 
-      const data = (await res.json()) as { success?: boolean; message?: string };
+      let res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: formData,
+      });
+      let data = (await res.json()) as { success?: boolean; message?: string };
+
+      // Fallback ke JSON jika akun Web3Forms belum mendukung lampiran file (paket gratis)
+      if ((!res.ok || !data.success) && /pro|upgrade|file|attach/i.test(data.message || "")) {
+        res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            subject: `Pesanan Baru D.U.G - ${cleanName}`,
+            from_name: "D.U.G Web Store",
+            Nama_Pembeli: cleanName,
+            Nomor_WhatsApp: cleanWa,
+            Alamat_Pengiriman: cleanAddr,
+            Catatan: cleanNote || "-",
+            Detail_Pesanan: detailPesanan,
+            Total_Bayar: totalFormatted,
+            Rekening_Tujuan: `${BANK_NAME} ${BANK_ACCOUNT} a.n. ${BANK_HOLDER}`,
+            Bukti_Pembayaran: proofFile.name,
+          }),
+        });
+        data = (await res.json()) as { success?: boolean; message?: string };
+      }
+
       if (!res.ok || !data.success) {
         throw new Error(data.message || "Gagal mengirim pesanan. Silakan coba lagi.");
       }
+
+      // 2. Kirim notifikasi teks otomatis ke WhatsApp admin via Fonnte (non-blocking)
+      const waNotifText = [
+        `*PESANAN BARU D.U.G*`,
+        `Nama: ${cleanName}`,
+        `WA Pembeli: ${cleanWa}`,
+        ``,
+        `Pesanan:`,
+        detailPesanan,
+        ``,
+        `Total: ${totalFormatted}`,
+        `Alamat: ${cleanAddr}`,
+        `Catatan: ${cleanNote || "-"}`,
+        `Bukti Transfer: ${proofFile.name} (cek email)`,
+      ].join("\n");
+
+      fetch("/api/notify-wa", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ target: ADMIN_WA, message: waNotifText }),
+      }).catch(() => {});
 
       setLastOrder({
         name: cleanName,
         address: cleanAddr,
         itemsText: detailPesanan,
         totalFormatted,
+        proofName: proofFile.name,
       });
       cart.clear();
       setName("");
       setWhatsapp("");
       setAddress("");
       setNote("");
+      setProofFile(null);
+      setProofPreview(null);
       setStep("success");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Terjadi kesalahan jaringan. Silakan coba lagi.");
@@ -117,21 +175,6 @@ export default function CartDrawer({ onClose }: { onClose: () => void }) {
       setLoading(false);
     }
   };
-
-  const waLink = lastOrder
-    ? `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(
-        [
-          `Halo tim D.U.G, saya ingin konfirmasi pesanan:`,
-          ``,
-          `Nama: ${lastOrder.name}`,
-          `Pesanan:`,
-          lastOrder.itemsText,
-          ``,
-          `Total Bayar: ${lastOrder.totalFormatted}`,
-          `Alamat Pengiriman: ${lastOrder.address}`,
-        ].join("\n"),
-      )}`
-    : "#";
 
   return (
     <aside className={`drawer${cart.open ? " open" : ""}`} aria-hidden={!cart.open}>
@@ -218,6 +261,28 @@ export default function CartDrawer({ onClose }: { onClose: () => void }) {
             </div>
           </div>
 
+          <div className="checkout-bank">
+            <div className="checkout-summary-title">Pembayaran Transfer Bank</div>
+            <div className="checkout-bank-row">
+              <div>
+                <div className="checkout-bank-name">{BANK_NAME}</div>
+                <div className="checkout-bank-acc">{BANK_ACCOUNT}</div>
+                <div className="checkout-bank-holder">a.n. {BANK_HOLDER}</div>
+              </div>
+              <button
+                type="button"
+                className="checkout-copy-btn"
+                onClick={() => {
+                  navigator.clipboard.writeText(BANK_ACCOUNT);
+                  setCopied(true);
+                  setTimeout(() => setCopied(false), 2000);
+                }}
+              >
+                {copied ? "Tersalin" : "Salin"}
+              </button>
+            </div>
+          </div>
+
           <form className="checkout-form" onSubmit={handleSubmit} noValidate>
             <label className="checkout-field">
               <span>Nama Lengkap *</span>
@@ -264,6 +329,57 @@ export default function CartDrawer({ onClose }: { onClose: () => void }) {
               />
             </label>
 
+            <div className="checkout-field">
+              <span>Upload Bukti Pembayaran *</span>
+              <label className="checkout-upload">
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="checkout-file-input"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0] || null;
+                    if (file) {
+                      if (!/^image\/(jpeg|png|webp)$/i.test(file.type)) {
+                        setError("Format bukti pembayaran harus JPG, PNG, atau WebP.");
+                        e.target.value = "";
+                        return;
+                      }
+                      if (file.size > 5 * 1024 * 1024) {
+                        setError("Ukuran foto bukti pembayaran maksimal 5 MB.");
+                        e.target.value = "";
+                        return;
+                      }
+                      setError(null);
+                    }
+                    setProofFile(file);
+                    if (file) {
+                      const reader = new FileReader();
+                      reader.onload = () => setProofPreview(String(reader.result || ""));
+                      reader.readAsDataURL(file);
+                    } else {
+                      setProofPreview(null);
+                    }
+                  }}
+                />
+                <span>{proofFile ? proofFile.name : "Pilih foto bukti transfer (JPG/PNG)"}</span>
+              </label>
+              {proofPreview && (
+                <div className="checkout-proof-preview">
+                  <img src={proofPreview} alt="Preview bukti pembayaran" />
+                  <button
+                    type="button"
+                    className="checkout-back"
+                    onClick={() => {
+                      setProofFile(null);
+                      setProofPreview(null);
+                    }}
+                  >
+                    Hapus foto
+                  </button>
+                </div>
+              )}
+            </div>
+
             {error && (
               <div className="checkout-error" role="alert">
                 {error}
@@ -280,18 +396,10 @@ export default function CartDrawer({ onClose }: { onClose: () => void }) {
       {step === "success" && (
         <div className="checkout-success">
           <p className="checkout-success-msg">
-            Terima kasih{lastOrder ? `, ${lastOrder.name}` : ""}. Pesanan Anda sudah diteruskan ke tim D.U.G.
-            Silakan lanjutkan konfirmasi pembayaran dan pengiriman via WhatsApp.
+            Terima kasih{lastOrder ? `, ${lastOrder.name}` : ""}. Pesanan dan bukti pembayaran Anda sudah
+            diterima dan diteruskan otomatis ke tim D.U.G. Kami akan segera menghubungi Anda via WhatsApp.
           </p>
-          <a
-            href={waLink}
-            target="_blank"
-            rel="noreferrer"
-            className="btn-block checkout-wa-btn"
-          >
-            Konfirmasi via WhatsApp
-          </a>
-          <button type="button" className="pill checkout-close-btn" onClick={handleClose}>
+          <button type="button" className="btn-block" onClick={handleClose}>
             Tutup
           </button>
         </div>
