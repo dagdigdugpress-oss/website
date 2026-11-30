@@ -28,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="id">
       <body>
         <Script
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-MBZ8JZZK"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-KFMK2JV2"
           strategy="afterInteractive"
         />
         <Script id="google-tag-init" strategy="afterInteractive">
