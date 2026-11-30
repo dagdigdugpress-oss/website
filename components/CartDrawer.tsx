@@ -82,7 +82,7 @@ export default function CartDrawer({ onClose }: { onClose: () => void }) {
     setLoading(true);
 
     try {
-      // 1. Kirim pesanan + foto bukti pembayaran ke Email via Web3Forms
+      // 1. Kirim pesanan + lampiran foto bukti pembayaran ke Email
       const formData = new FormData();
       formData.append("access_key", WEB3FORMS_KEY);
       formData.append("subject", `Pesanan Baru D.U.G - ${cleanName}`);
@@ -97,40 +97,50 @@ export default function CartDrawer({ onClose }: { onClose: () => void }) {
       formData.append("Bukti_Pembayaran", proofFile.name);
       formData.append("attachment", proofFile);
 
-      let res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { Accept: "application/json" },
-        body: formData,
-      });
-      let data = (await res.json()) as { success?: boolean; message?: string };
+      // Utamakan endpoint Gmail SMTP (mendukung lampiran foto gratis)
+      const gmailRes = await fetch("/api/order-email", { method: "POST", body: formData });
+      const gmailData = (await gmailRes.json()) as { ok?: boolean; fallback?: boolean; error?: string };
 
-      // Fallback ke JSON jika akun Web3Forms belum mendukung lampiran file (paket gratis)
-      if ((!res.ok || !data.success) && /pro|upgrade|file|attach/i.test(data.message || "")) {
-        res = await fetch("https://api.web3forms.com/submit", {
+      if (!gmailData.ok) {
+        if (!gmailData.fallback) {
+          throw new Error(gmailData.error || "Gagal mengirim email pesanan.");
+        }
+
+        // Fallback ke Web3Forms jika GMAIL_USER / GMAIL_APP_PASSWORD belum diisi di Vercel
+        let res = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({
-            access_key: WEB3FORMS_KEY,
-            subject: `Pesanan Baru D.U.G - ${cleanName}`,
-            from_name: "D.U.G Web Store",
-            Nama_Pembeli: cleanName,
-            Nomor_WhatsApp: cleanWa,
-            Alamat_Pengiriman: cleanAddr,
-            Catatan: cleanNote || "-",
-            Detail_Pesanan: detailPesanan,
-            Total_Bayar: totalFormatted,
-            Rekening_Tujuan: `${BANK_NAME} ${BANK_ACCOUNT} a.n. ${BANK_HOLDER}`,
-            Bukti_Pembayaran: proofFile.name,
-          }),
+          headers: { Accept: "application/json" },
+          body: formData,
         });
-        data = (await res.json()) as { success?: boolean; message?: string };
-      }
+        let data = (await res.json()) as { success?: boolean; message?: string };
 
-      if (!res.ok || !data.success) {
-        throw new Error(data.message || "Gagal mengirim pesanan. Silakan coba lagi.");
+        if ((!res.ok || !data.success) && /pro|upgrade|file|attach/i.test(data.message || "")) {
+          res = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify({
+              access_key: WEB3FORMS_KEY,
+              subject: `Pesanan Baru D.U.G - ${cleanName}`,
+              from_name: "D.U.G Web Store",
+              Nama_Pembeli: cleanName,
+              Nomor_WhatsApp: cleanWa,
+              Alamat_Pengiriman: cleanAddr,
+              Catatan: cleanNote || "-",
+              Detail_Pesanan: detailPesanan,
+              Total_Bayar: totalFormatted,
+              Rekening_Tujuan: `${BANK_NAME} ${BANK_ACCOUNT} a.n. ${BANK_HOLDER}`,
+              Bukti_Pembayaran: proofFile.name,
+            }),
+          });
+          data = (await res.json()) as { success?: boolean; message?: string };
+        }
+
+        if (!res.ok || !data.success) {
+          throw new Error(data.message || "Gagal mengirim pesanan. Silakan coba lagi.");
+        }
       }
 
       // 2. Kirim notifikasi teks otomatis ke WhatsApp admin via Fonnte (non-blocking)
