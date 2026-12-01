@@ -25,15 +25,6 @@ export function ScrollController() {
 
       // Parallax pada gambar hero (bergerak lebih lambat dari konten depan)
       root.style.setProperty("--hero-parallax", `${Math.min(70, y * 0.12).toFixed(2)}px`);
-
-      // Scroll-linked progress untuk sticky statement
-      const stmtWrap = document.querySelector<HTMLElement>("[data-sticky-statement]");
-      if (stmtWrap) {
-        const rect = stmtWrap.getBoundingClientRect();
-        const scrollable = Math.max(1, stmtWrap.offsetHeight - window.innerHeight);
-        const p = Math.min(1, Math.max(0, -rect.top / scrollable));
-        root.style.setProperty("--stmt-progress", p.toFixed(4));
-      }
     };
 
     const onScroll = () => {

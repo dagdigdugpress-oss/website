@@ -375,42 +375,14 @@ html[data-scrolled="true"] .site-header {
   transform: translate3d(0, 0, 0);
 }
 
-.statement-sticky-wrap {
-  margin-top: 100px;
-  margin-bottom: 70px;
-}
-.statement-sticky-wrap .statement {
-  margin-top: 0;
-  margin-bottom: 0;
-}
-@media (min-width: 1024px) {
-  .statement-sticky-wrap {
-    min-height: 135vh;
-    position: relative;
-  }
-  .statement-sticky {
-    position: sticky;
-    top: 28vh;
-  }
-  .statement-linked {
-    transform: translate3d(0, calc((0.5 - var(--stmt-progress, 0.5)) * 28px), 0)
-      scale(calc(0.95 + (1 - var(--stmt-progress, 0.5)) * 0.05));
-    opacity: calc(1 - (var(--stmt-progress, 0) * 0.25));
-    transition: transform 80ms linear, opacity 80ms linear;
-    transform-origin: left center;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     opacity: 1;
     transform: none;
     transition: none;
   }
-  .hero-media img,
-  .statement-linked {
+  .hero-media img {
     transform: none !important;
-    opacity: 1 !important;
   }
 }
 

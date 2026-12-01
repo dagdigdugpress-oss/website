@@ -34,12 +34,10 @@ export default function Home() {
 
       <ProductSection title="All Books" products={allBooks} href="/collections/all-books" limit={18} />
 
-      {/* Sticky scroll / scroll-linked brand statement */}
-      <section className="statement-sticky-wrap wrap" data-sticky-statement>
-        <div className="statement-sticky">
-          <p className="statement statement-linked">{settings.brandStatement}</p>
-        </div>
-      </section>
+      {/* Brand statement dengan efek fade-in */}
+      <ScrollReveal>
+        <p className="statement wrap">{settings.brandStatement}</p>
+      </ScrollReveal>
 
       {/* News */}
       <ScrollReveal>
