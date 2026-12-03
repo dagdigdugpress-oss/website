@@ -1,12 +1,162 @@
 {
   "settings": {
     "siteName": "Dug Press",
-    "siteUrl": "https://www.dugpress.com/",
-    "brandStatement": "Publishing Ideas, Preserving Movements.",
-    "adminWhatsapp": "087800097792",
+    "siteUrl": "https://website-sigma-seven-13.vercel.app",
+    "brandStatement": "Dug Press adalah penerbit independen dan toko buku online yang berfokus pada desain dan budaya visual. Kami memproduksi dan mengkurasi koleksi buku dari seluruh dunia.",
+    "adminWhatsapp": "6281234567890",
     "contactEmail": "halo@dugpress.id",
-    "wholesaleEmail": "wholesale@dugpress.id"
+    "wholesaleEmail": "wholesale@dugpress.id",
+    "bankName": "BCA",
+    "bankAccount": "1234567890",
+    "bankHolder": "Dug Press"
   },
+  "upcomingEvents": {
+    "enabled": false,
+    "title": "Upcoming Events",
+    "text": ""
+  },
+  "people": {
+    "aboutTitle": "About Dug Press",
+    "aboutContent": "DUG Press adalah penerbitan mandiri dari Purwokerto yang mengangkat lokalitas lewat zine dan media sejenisnya.\n\nDUG Press lahir secara dadakan di akhir tahun 2023, didirikan oleh dua mahasiswa Desain Komunikasi Visual di Purwokerto, Banyumas: Muhamad Fachrul dan Mukhammad Adriyan Huda. Berawal dari mengarsipkan sebuah pergerakan kecil di skena DKV kampus, kami menghasilkan terbitan pertama: DUG Zine: DKV Underground.\n\nCerita kota, kerajinan, kuliner, dan hal-hal kecil di sekitar kita yang sering terlewat kami jadikan bahan karya. DUG Press tidak dibuat hanya untuk pendirinya. Kami ingin menjadi wadah bagi teman-teman, terutama anak DKV, untuk ikut berkarya di dunia publikasi mandiri di Indonesia.\n\nPada Desember 2024, DUG Press menjadi penerima student grant dari Yayasan Pustaka Seni Indonesia (YPSI) dan menjadi exhibitor di Press Print Party, Fatmawati, Jakarta, 13–15 Desember 2024. Karya kami kini tersedia di berbagai stockist di Yogyakarta, Bandung, Semarang, Cirebon, dan Tangerang Selatan.",
+    "contributors": [
+      {
+        "id": "fakhrul",
+        "name": "Muhamad Fakhrul Assidiq",
+        "role": "Team Operation",
+        "bio": "Seorang Scorpio yang setia merangkul teman-teman untuk berkreasi bareng lewat zine. Fakhrul lulus S1 DKV pada 2023 dan sekarang bekerja sebagai graphic designer di sebuah creative agency di Bandung. Baginya, \"menanam DUG di kebun kreatif\" adalah cara memberi ruang bagi anak DKV untuk berani berkarya sebebas mungkin.",
+        "link": "https://instagram.com/muhamadfachrulll",
+        "photo": "/images/team-fakhrul.jpg"
+      },
+      {
+        "id": "adriyan",
+        "name": "Mukhammad Adriyan Huda",
+        "role": "Creative Director",
+        "bio": "Mahasiswa S1 DKV di Purwokerto. Ia jatuh cinta pada dunia publikasi dan zine setelah datang ke sebuah art book fair. Sejak itu ia banting setir dari ingin jadi ilustrator menjadi ingin menulis dan mendesain. Bersama Fakhrul, ia mendirikan DUG Press pada 2023. Iyan juga menjadi desainer untuk sejumlah program kreatif di Banyumas, seperti Sokaraja Punya Cerita, Antar-Desa Fest, Sokaraja Initiative and Cultural Society, dan Klub DeSain Pasar. Ia juga punya brand minuman segar bernama Toja.",
+        "link": "https://instagram.com/adriyanhuda",
+        "photo": "/images/team-adriyan.jpg"
+      },
+      {
+        "id": "dwi",
+        "name": "Dwi Nur Indah",
+        "role": "Brand Activation & Photography",
+        "bio": "Awalnya Dwi hanya ikut workshop, lalu bergabung dengan komunitas DUG Zine Kleb, dan akhirnya diajak masuk tim DUG Press. Sekarang ia kuliah DKV di Telkom University Purwokerto dan aktif ikut berbagai acara di dalam maupun luar kampus untuk mengumpulkan pengalaman sebanyak-banyaknya.",
+        "link": "",
+        "photo": "/images/team-dwi.jpg"
+      },
+      {
+        "id": "ifa",
+        "name": "Ifa Bilqis",
+        "role": "Finance",
+        "bio": "Mengaku masih suka grogi setiap memulai \"day 1\" apa pun. Awalnya Ifa hanya menitipkan karya di DUG Press, lalu keterusan membuat project bareng sampai akhirnya bergabung dengan tim. Ia penulis Wastra Dhaha dan Ngalor Ngidul Ngalam, dan sekarang bekerja di sebuah agency kreatif di kotanya.",
+        "link": "",
+        "photo": "/images/team-ifa.jpg"
+      },
+      {
+        "id": "dewi",
+        "name": "Dewi Nur Indah",
+        "role": "Account Manager",
+        "bio": "Mahasiswi DKV Telkom University Purwokerto yang aktif di beberapa komunitas, salah satunya DUG Press. Prinsipnya: hidup itu singkat, jadi perbanyak koneksi, karena katanya koneksi itu rezeki :)",
+        "link": "",
+        "photo": "/images/team-dewi.jpg"
+      }
+    ],
+    "contactPhone": "",
+    "contactAddress": "",
+    "contactHours": "Senin–Jumat, 10.00–17.00 WIB",
+    "contactNote": "Kami membalas dalam 1–2 hari kerja."
+  },
+  "service": {
+    "distributionTitle": "Distribution",
+    "distributionContent": "Tertarik menjual buku terbitan Dug Press di toko atau ruang baca Anda? Hubungi tim distribusi kami.",
+    "collaborationTitle": "Collaboration",
+    "collaborationContent": "Kami terbuka untuk kolaborasi penerbitan zine, pameran, dan proyek visual bersama seniman maupun kolektif.",
+    "partnershipTitle": "Partnership",
+    "partnershipContent": "Program kemitraan untuk festival buku, institusi pendidikan, dan brand kreatif."
+  },
+  "navigation": [
+    {
+      "label": "All Books",
+      "href": "/collections/all-books"
+    },
+    {
+      "label": "Merch",
+      "href": "/collections/merch"
+    },
+    {
+      "label": "News",
+      "href": "/news"
+    },
+    {
+      "label": "About",
+      "href": "/about"
+    },
+    {
+      "label": "Service",
+      "href": "/service"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact"
+    }
+  ],
+  "footer": {
+    "shopLinks": [
+      {
+        "label": "All Books",
+        "href": "/collections/all-books"
+      },
+      {
+        "label": "Merch",
+        "href": "/collections/merch"
+      }
+    ],
+    "infoLinks": [
+      {
+        "label": "About",
+        "href": "/about"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact"
+      },
+      {
+        "label": "Service",
+        "href": "/service"
+      },
+      {
+        "label": "Distribution",
+        "href": "/distribution"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms"
+      },
+      {
+        "label": "News",
+        "href": "/news"
+      }
+    ],
+    "newsletterText": "Berlangganan untuk kabar rilisan terbaru.",
+    "copyrightText": "Dug Press"
+  },
+  "social": [
+    {
+      "label": "Instagram",
+      "url": "https://instagram.com"
+    },
+    {
+      "label": "Pinterest",
+      "url": "https://pinterest.com"
+    },
+    {
+      "label": "TikTok",
+      "url": "https://tiktok.com"
+    },
+    {
+      "label": "X",
+      "url": "https://x.com"
+    }
+  ],
   "seo": {
     "siteTitle": "Dug Press — Penerbit & Toko Buku Desain",
     "titleTemplate": "%s — Dug Press",
@@ -56,35 +206,9 @@
   "collections": {
     "all-books": [
       {
-        "handle": "anbsajjs",
-        "title": "anbsajjs",
-        "price": 250000,
-        "description": "Buku pilihan tim kurator Dug Press. Dicetak dengan kualitas tinggi, cocok untuk desainer, ilustrator, dan pecinta budaya visual.",
-        "image": "/images/zine-mint-dengan-taburan-konfeti.png",
-        "cover": {
-          "bg": "#1a1a1a",
-          "fg": "#ffffff",
-          "label": "ANBSAJJS",
-          "variant": "type"
-        }
-      },
-      {
-        "handle": "mixed-signals",
-        "title": "MIXED SIGNALS",
-        "price": 250000,
-        "description": "Buku pilihan tim kurator Dug Press. Dicetak dengan kualitas tinggi, cocok untuk desainer, ilustrator, dan pecinta budaya visual.",
-        "image": "/images/zine-hijau-ingredients-dalam-kemasan.png",
-        "cover": {
-          "bg": "#1a1a1a",
-          "fg": "#ffffff",
-          "label": "MIXED SIGNAL",
-          "variant": "type"
-        }
-      },
-      {
         "handle": "unfinished-things",
         "title": "UNFINISHED THINGS",
-        "price": 349953,
+        "price": 250000,
         "description": "Buku pilihan tim kurator Dug Press. Dicetak dengan kualitas tinggi, cocok untuk desainer, ilustrator, dan pecinta budaya visual.",
         "image": "/images/buku-zine-rewind-lucid-fragments.png",
         "cover": {
@@ -97,48 +221,41 @@
     ],
     "dug-press-books": [],
     "vouchers": [],
-    "merch": [
-      {
-        "handle": "acrylic-collection",
-        "title": "Acrylic Collection",
-        "price": 250000,
-        "description": "Buku pilihan tim kurator Dug Press. Dicetak dengan kualitas tinggi, cocok untuk desainer, ilustrator, dan pecinta budaya visual.",
-        "image": "/images/gantungan-kunci-karakter-ceria-colorful.png",
-        "cover": {
-          "bg": "#1a1a1a",
-          "fg": "#ffffff",
-          "label": "ACRYLIC COLL",
-          "variant": "type"
-        }
-      }
-    ],
+    "merch": [],
     "sample-sale": []
   },
   "news": [
     {
-      "slug": "perihal-desain-untuk-perlawanan-bersama-rahical",
-      "title": "Perihal Desain untuk Perlawanan bersama Rahical",
-      "date": "30 November 2026",
-      "image": "/images/6e8a6cedda1bda84dbe22369d5e70a24_9bed883009ce54da1bf0ec4b5def67d7.jpg.webp",
+      "slug": "workshop-places-purwokerto",
+      "title": "Workshop zine: Places That You Should Go & Visit in Purwokerto",
+      "date": "18 November 2026",
+      "image": "/images/news-1.jpg",
       "status": "published",
-      "author": "Tim Dug Press",
-      "category": "News",
-      "content": "<h1 style=\"margin: 0px 0px 30px; font-family: Inter-Regular, Helvetica, Arial, sans-serif; color: rgba(0, 0, 0, 0.8); line-height: 25px; font-size: medium; background-color: rgb(247, 247, 247);\">Rahical adalah desainer grafis Bangladesh/Rohingya yang berdomisili di New York&nbsp;</h1><h1 style=\"margin: 0px 0px 30px; font-family: Inter-Regular, Helvetica, Arial, sans-serif; color: rgba(0, 0, 0, 0.8); line-height: 25px; font-size: medium; background-color: rgb(247, 247, 247);\">Di antara karya-karyanya yang mengesankan, desainer muda ini aktif merancang poster protes gratis dan kampanye media sosial untuk meningkatkan kesadaran masyarakat terhadap penindasan masyarakat Palestina. Mulai dari kolaborasi dengan Free Palestine Printing hingga kampanye media sosial seperti Gaza Press Club, rancangan Rahical sangat menyentuh dan sangat relevan karena tuntutan global akan gencatan senjata tidak lagi terdengar.</h1><p style=\"margin: 0px 0px 30px; font-family: Inter-Regular, Helvetica, Arial, sans-serif; color: rgba(0, 0, 0, 0.8); line-height: 25px; font-size: medium; background-color: rgb(247, 247, 247);\">“Keterlibatan saya dalam gerakan ini dimulai sekitar tahun terakhir saya di universitas saat saya belajar desain grafis,” Rahical memulai. Menguraikan bagaimana dia awalnya terlibat dengan gerakan Free Palestine, dia berujar, “Saya tidak ingat kapan tepatnya saya mengetahui tentang genosida terhadap orang-orang Palestina, tetapi saya mengetahuinya sedikit lebih lambat dibandingkan orang lain. Setelah saya kembali kepada Islam pada masa pandemi dan mulai mempelajari kembali agama, saya mengambil tanggung jawab saya yang lain untuk mengetahui apa yang terjadi di seluruh dunia kepada umat Islam atau komunitas Muslim. Saat itulah saya belajar dengan benar tentang Palestina dan langsung belajar dari orang-orang Palestina setelah mengenal lebih banyak keberagaman saat saya di universitas.”</p><p style=\"margin: 0px 0px 30px; font-family: Inter-Regular, Helvetica, Arial, sans-serif; color: rgba(0, 0, 0, 0.8); line-height: 25px; font-size: medium; background-color: rgb(247, 247, 247);\">Pada tahun 2021, ketika Mahkamah Agung Israel memutuskan mendukung <a href=\"https://www.bbc.com/indonesia/dunia-60050969\" target=\"_blank\" rel=\"noreferrer noopener\" style=\"text-decoration: none; outline: none;\">pengusiran enam keluarga Palestina dari rumah mereka di lingkungan Sheikh Jarrah di Yerusalem Timur</a>, protes diadakan di seluruh dunia sebagai protes atas keputusan tersebut dan meningkatnya kekerasan dalam menegakkan keputusan tersebut. Salah satu protes serupa diadakan di Orlando, Florida. Pada saat itulah Rahical pertama kali mendesain poster gerakan bertajuk “Free Palestine Save Palestine”. “Saya merancang poster itu setelah saya lulus universitas karena saya ingat seminggu setelah saya lulus, seorang teman dekat saya yang tinggal di daerah Orlando/Lake Nona mengirimi saya informasi tentang protes di Orlando dan saya mendesain poster-poster itu, mencetaknya, dan kita semua mengikuti protes itu,” kenangnya.</p><p style=\"margin: 0px 0px 30px; font-family: Inter-Regular, Helvetica, Arial, sans-serif; color: rgba(0, 0, 0, 0.8); line-height: 25px; font-size: medium; background-color: rgb(247, 247, 247);\">Rahical melanjutkan untuk menguraikan pendekatan desainnya untuk poster tersebut. “Saat itu saya sedang bereksperimen dengan gaya saya dalam hal desain, saya ingin membuat poster yang melanggar aturan desain “tradisional” dengan menggunakan banyak tipografi, (lebih dari yang direkomendasikan) sambil menarik elemen yang dikenal dengan Palestina. (seperti peta karena saya ingat salah satu insiden terbesar adalah ketika Palestina dihapus dari peta, dan kemudian melihat foto-foto para jurnalis yang menunjukkan “penjara terbuka” di mana warga sipil tak bersalah berada di balik pagar kawat) Saya hanya ingin membuatnya super sibuk dan gila sehingga membuat seseorang mampir dan membaca apa yang dibicarakan,” jelas Rahical.<br><p><img src=\"/images/94556f6c98c374a2058c96db8877fa17_fbacc5060a68d386461ff6f077334ff8.jpg.webp\" alt=\"94556f6c98c374a2058c96db8877fa17_fbacc5060a68d386461ff6f077334ff8.jpg.webp\" style=\"max-width: 100%; height: auto; display: block; margin: 12px 0px;\"></p><br></p><p style=\"margin: 0px 0px 30px; font-family: Inter-Regular, Helvetica, Arial, sans-serif; color: rgba(0, 0, 0, 0.8); line-height: 25px; font-size: medium; background-color: rgb(247, 247, 247);\">Dua tahun kemudian, beberapa jam setelah tersiar kabar mengenai serangan 7 Oktober, dia memutuskan untuk mendesain ulang poster awal yang dia buat. “Pendekatan saya berbeda dalam hal gaya dalam hal desain… Saya ingat gaya saya dalam hal mendesain masih teracak-acak dan saya baru mulai mempelajari apa yang saya suka dan tidak suka dalam hal desain,” jelasnya. “Saya tahu saya menginginkannya menjadi poster gaya jalanan, poster yang banyak dilihat ditempel di daerah perkotaan sejak saya mengenal area dan gaya desain di New York setelah pindah ke sini hampir dua tahun lalu. Saya masih menginginkan tipografi yang gila-gilaan untuk tetap menjaga kesan yang dirasakan ketika seseorang melihatnya mereka harus berhenti, tetapi juga untuk mendekat dan membaca “gambaran besarnya”. Jadi saya membuat beberapa teks terlihat seperti “cetakan kecil” dengan memperkecilnya dibandingkan dengan teks funky tebal besar, sehingga orang harus berhenti dan membaca.”</p><p style=\"margin: 0px 0px 30px; font-family: Inter-Regular, Helvetica, Arial, sans-serif; color: rgba(0, 0, 0, 0.8); line-height: 25px; font-size: medium; background-color: rgb(247, 247, 247);\">Serangan tanggal 7 Oktober dengan cepat dikecam oleh media arus utama internasional, tapi tidak dapat disangkal bahwa serangan tersebut juga merupakan tindakan putus asa perlawanan Palestina terhadap pendudukan yang telah dan masih berlangsung selama 75 tahun. Hal ini juga mempengaruhi pendekatan desain Rahical. ”[Hal ini juga menciptakan] momentum bagi kemanusiaan [dan] bagi umat [muslim] juga. Jadi, saya [menggunakan] beberapa gambar yang diambil dari jurnalis hari itu dan memasukkan unsur buah zaitun yang memiliki arti penting bagi masakan dan budaya Palestina dan menatanya dalam format grunge untuk meneruskan esensi poster jalanan,” jelasnya.<br></p><p><img src=\"/images/5b01821d77ccfeadff7c599303a81c77_e44f6b183afa62a805d8e9deaef7c7b6.jpg.webp\" data-preview=\"/api/local-image/5b01821d77ccfeadff7c599303a81c77_e44f6b183afa62a805d8e9deaef7c7b6.jpg.webp\" alt=\"\"><br></p><p style=\"margin: 0px 0px 30px; font-family: Inter-Regular, Helvetica, Arial, sans-serif; color: rgba(0, 0, 0, 0.8); line-height: 25px; font-size: medium; background-color: rgb(247, 247, 247);\">Tidak berhenti pada poster protes yang diprakarsai secara inisiatif, Rahical juga berkolaborasi dengan <a href=\"https://www.instagram.com/freepalestineprinting/?hl=en\" target=\"_blank\" rel=\"noreferrer noopener\" style=\"text-decoration: none; outline: none;\">Free Palestine Printing</a> (FPP), sebuah inisiatif percetakan tradisional berbasis di Melbourne yang seluruh penghasilannya disumbangkan untuk pembebasan Palestina. Rahical merancang dua poster untuk kolaborasi tersebut; “Palestine Repeating” and “Lego Dove”. “Kolaborasi ini bermula di Instagram ketika seseorang yang mengikuti akun desain saya mengirimi saya Instagram Story FPP tentang perlunya poster untuk dicetak dari para desainer. Saya akhirnya mengirim pesan kepada mereka dan dalam beberapa jam setelah mereka menjawab pesan saya, dari langsung mengirimkan poster-poster ini, berkolaborasi dalam mendesain poster baru, ditambahkan ke tim desain untuk merancang konten baru, dan sampai pada posisi saya saat ini bersama mereka. Alhamdulillah.”</p><p style=\"margin: 0px 0px 30px; font-family: Inter-Regular, Helvetica, Arial, sans-serif; color: rgba(0, 0, 0, 0.8); line-height: 25px; font-size: medium; background-color: rgb(247, 247, 247);\">Dia menjelaskan bahwa dia ingin menciptakan sesuatu yang menonjol dan selaras dengan situasi yang sedang berlangsung di Palestina. “Jadi saya menciptakan moto baru ini dengan semua pekerjaan saya untuk Palestina; “<i>steal for good</i>” (karena segala sesuatu di Palestina telah dicuri dari orang Palestina) di mana saya akan mengambil inspirasi atau meniru tata letak, desain, dll. secara identik dan mendesain ulang untuk menjelaskan situasi yang sedang berlangsung atau sebagai solidaritas dengan Palestina. Untuk “Lego Dove” dan “Palestine Repeating” saya ingin mengambil dua karya desainer ternama (Alexander Khabbazi dan Eric Schwarz) yang sedang viral di media sosial dan mendaur ulang [desain tersebut] untuk mendukung Palestina untuk menunjukkan solidaritas.” Dia juga membuat <a href=\"https://www.instagram.com/p/C1smwnRrtGH/?hl=en\" target=\"_blank\" rel=\"noreferrer noopener\" style=\"text-decoration: none; outline: none;\">poster</a> yang membahas dan mendorong boikot sebagai aksi solidaritas terhadap pembebasan Palestina. Mengenai pendekatannya, Rahical menjelaskan, “”Get Zara Starbucked” adalah poster yang saya desain <i>last minute</i> karena saya menginginkan sesuatu yang berani dan lantang, jadi saya bermain-main dengan mengubah warna merah dan hijau karena keduanya saling bertabrakan, dan menggunakan huruf tebal besar. Teks tampilan berdesain keren dan funky dengan beberapa tekstur yang ditambahkan ke dalamnya.” Selain poster, Rahical juga mendesain serangkaian postingan media sosial untuk FPP; parodi tata letak Spotify Wrapped tahunan. Pada tahun 2023, playlist Spotify Wrapped dirilis pada tanggal 29 November; hari yang dianggap sebagai Hari Solidaritas Internasional untuk Rakyat Palestina.</p>"
+      "content": "Cerita terbaru dari studio dan toko Dug Press."
     },
     {
-      "slug": "track-talk-dongker-melankolia-radikal-greedy-dust-2026",
-      "title": "TRACK TALK: Dongker – Melankolia Radikal (Greedy Dust, 2026)",
-      "date": "30 November 2026",
-      "image": "/images/img_1208.jpeg",
+      "slug": "booth-art-book-fair",
+      "title": "Booth Dug Press di Art Book Fair",
+      "date": "10 November 2026",
+      "image": "/images/news-2.jpg",
       "status": "published",
-      "author": "Tim Dug Press",
-      "category": "News",
-      "content": "<h2 style=\"margin-bottom: 1rem; color: rgb(0, 0, 0); font-family: &quot;Helvetica LT Std&quot;, sans-serif; font-size: 16px;\"><span style=\"font-weight: bolder;\">Saya benci Dongker, musiknya sering bikin muak. Tapi tidak untuk kali ini.</span></h2><hr style=\"box-sizing: content-box; overflow: visible; margin-top: 1rem; margin-bottom: 1rem; border-style: solid none none; border-color: rgba(0, 0, 0, 0.1) currentcolor currentcolor; font-family: &quot;Helvetica LT Std&quot;, sans-serif; font-size: 16px; font-weight: 700;\"><p style=\"margin-bottom: 1rem; color: rgb(0, 0, 0); font-family: &quot;Helvetica LT Std&quot;, sans-serif; font-size: 16px; text-align: justify;\">Pertama, saya tak pernah menyesal mengkritik <i>Ceriwis Necis </i>(2024) dan <span style=\"color: rgb(51, 204, 204);\"><span style=\"font-weight: bolder;\"><i><a href=\"https://consumedmagazine.com/track-talk-jason-ranti-dongker-i-dont-know-and-i-dongker-greedy-dust-2025/\" style=\"color: rgb(51, 204, 204); background-color: transparent; transition: 0.3s ease-in-out; cursor: pointer; text-decoration: none !important;\">I Don’t Know and I Dongker</a> </i></span></span>(2025). Mari percepat ke sehari pasca demonstrasi di depan gedung DPR yang tidak mengubah apapun tapi setidaknya membuktikan bahwa sebagian dari kita masih punya tenaga untuk marah di tengah cuaca politik yang tak pernah berpihak ke bawah. Dongker merilis <i>Melankolia Radikal</i> — album kedua dari tiga keparat asal Bandung yang melepeh skrotum beserta zakar pemimpin rezim hari ini tanpa perlu basa-basi lagi–sebelas lagu.</p><p style=\"margin-bottom: 1rem; color: rgb(0, 0, 0); font-family: &quot;Helvetica LT Std&quot;, sans-serif; font-size: 16px; text-align: justify;\">Sejak trek pertama berputar sudah memunculkan rasa ingin buang jauh-jauh katalog mereka sebelumnya. Lebih matang, tak tergopoh-gopoh ingin mengulang impulsivitas di debut album mereka. “Selamat Malam Tuhan” jadi penyelamat necis di telinga, kemudian merudapaksa otak untuk kasih perintah simak album ini sampai habis. Sesuatu yang tak pernah terjadi sebelumnya saat mencoba pasang dengar rilisan-rilisan Dongker terdahulu.</p><p style=\"margin-bottom: 1rem; color: rgb(0, 0, 0); font-family: &quot;Helvetica LT Std&quot;, sans-serif; font-size: 16px; text-align: justify;\">Arno kembali ambil alih peran vokal yang sebenarnya sudah seharusnya seperti ini untuk nomor-nomor Dongker. Departemen lirikal tak banyak bertele-tele namun pemilihan diksi dan emosinya mendekap erat bagi banyak individu. Dibalut genjrengan gitar kering sebelum akhirnya tumpah ruah ketika instrumen lain masuk seperti banjir yang lama ditahan bendungan rapuh. Sialan, saya masuk jeratannya lagi. Ini perasaan yang sama seperti saat dengar Dongker pra-<i>Ceriwis Necis</i>.</p><p><img src=\"/images/ab67616d0000b273dafcc1e0b04485db7fe8e0c4.jpeg\" data-preview=\"/api/local-image/ab67616d0000b273dafcc1e0b04485db7fe8e0c4.jpeg\" alt=\"\"></p><h5 style=\"margin-bottom: 0.5rem; font-family: &quot;Helvetica LT Std&quot;, sans-serif; font-weight: bold; line-height: 25px; color: rgb(0, 0, 0); font-size: 20px; text-align: justify;\"><i><span style=\"font-weight: 400;\">‘Di mana cintaku? Kuingin denganmu</span></i><i><span style=\"font-weight: 400;\"><br></span></i><i><span style=\"font-weight: 400;\">Kita membangun surga dan membayar pajak untuk Indonesia’<br></span></i></h5><p style=\"margin-bottom: 1rem; color: rgb(0, 0, 0); font-family: &quot;Helvetica LT Std&quot;, sans-serif; font-size: 16px;\">&nbsp;</p><p style=\"margin-bottom: 1rem; color: rgb(0, 0, 0); font-family: &quot;Helvetica LT Std&quot;, sans-serif; font-size: 16px; text-align: justify;\">Kadang rasa jijik dalam diri muncul jika mendengar diksi ‘Indonesia’ di bait sebuah lirik, seperti dengar lagu berlirik nasionalis bikinan Ahmad Dhani. Entah mengapa tidak untuk kali ini. Bagian <em>chorus</em> adalah penggaet yang seharusnya tak bikin kaget — Dongker punya kemampuan menulis lirik seperti ini dengan liukan vokal khas dan berpotensi jadi repertoar abadi. Sialnya lagi, yang terjadi malah kebalikannya. Senyum tipis sambil bergumam, “Anjing…” dengan nada heran malah muncul dari sudut bibir yang sudah lama tak tersenyum tulus.<br></p><p style=\"margin-bottom: 1rem; color: rgb(0, 0, 0); font-family: &quot;Helvetica LT Std&quot;, sans-serif; font-size: 16px;\">&nbsp;</p><h5 style=\"margin-bottom: 0.5rem; font-family: &quot;Helvetica LT Std&quot;, sans-serif; font-weight: bold; line-height: 25px; color: rgb(0, 0, 0); font-size: 20px; text-align: justify;\"><i><span style=\"font-weight: 400;\">‘Sumpah demi Allah akan kutepati</span></i><i><span style=\"font-weight: 400;\"><br></span></i><i><span style=\"font-weight: 400;\">Karena janji ada sampai mati</span></i><i><span style=\"font-weight: 400;\"><br></span></i><i><span style=\"font-weight: 400;\">Untuk kawan lama, untuk kasih sayang</span></i><i><span style=\"font-weight: 400;\"><br></span></i><i><span style=\"font-weight: 400;\">Hari ini dan juga selamanya’ — “Selamat Malam Tuhan”<br></span></i></h5><p style=\"margin-bottom: 1rem; color: rgb(0, 0, 0); font-family: &quot;Helvetica LT Std&quot;, sans-serif; font-size: 16px;\">&nbsp;</p><p style=\"margin-bottom: 1rem; color: rgb(0, 0, 0); font-family: &quot;Helvetica LT Std&quot;, sans-serif; font-size: 16px; text-align: justify;\">Mari berjabat tangan dengan hal-hal menakutkan. Peluk erat. Lalu tusuk jantungnya dari belakang dengan belati berkarat penuh dendam lama. Reka ulang adegan <span style=\"font-weight: bolder;\"><a href=\"https://www.imdb.com/title/tt0099685/\" style=\"color: rgb(0, 0, 0); background-color: transparent; transition: 0.3s ease-in-out; cursor: pointer; text-decoration: none !important;\"><i><span style=\"color: rgb(51, 204, 204);\">Goodfellas</span></i></a></span><span style=\"color: rgb(51, 204, 204);\"><span style=\"font-weight: bolder;\"><a href=\"https://www.imdb.com/title/tt0099685/\" style=\"color: rgb(51, 204, 204); background-color: transparent; transition: 0.3s ease-in-out; cursor: pointer; text-decoration: none !important;\"> (1990)</a></span></span> karya Scorsese saat Billy Batts diuruk di dalam tanah sedalam enam kaki oleh Henry Hill, Jimmy Conway, dan Tommy DeVito di tengah hutan dengan sorotan merah dari lampu belakang mobil. Ya, si keparat satu ini bernama trauma. Dongker coba lewat “Kukubur Trauma”, sebuah nomor manik depresif dilantunkan oleh Delphi. Apa ini keresahan pribadinya setelah melewati ina-inu hingga akhirnya (mungkin) dipaksa nyaleg? Entahlah.</p><p style=\"margin-bottom: 1rem; color: rgb(0, 0, 0); font-family: &quot;Helvetica LT Std&quot;, sans-serif; font-size: 16px; text-align: justify;\">Trauma tumbuh sembunyi di dalam tubuh seperti gulma liar yang akarnya menjalar ke tempat yang tidak pernah kalian harap, sampai suatu hari kalian duduk di ruangan. Seharusnya aman, tapi tunggu sampai menyadari sesuatu di dalam diri sudah lama tidak berfungsi dengan benar. Suara <i>patient monitor</i> yang terhubung ke kabel EKG di dada dan SpO2 yang dijepit di jari terus berbunyi sepanjang trek ini berputar, seperti metronom yang lupa dimatikan. Kesedihan yang mengendap, merayap merasuk ke dalam otot dan jaringan, menolak dikeluarkan dengan cara yang wajar.</p><p style=\"margin-bottom: 1rem; color: rgb(0, 0, 0); font-family: &quot;Helvetica LT Std&quot;, sans-serif; font-size: 16px; text-align: justify;\">Kemudian bermuara ke satu gambaran paling jujur yang pernah ada. Layar yang semula menunjukkan grafik detak bergerak naik turun, membuktikan seseorang masih berjuang, lalu pelan-pelan melandai. Pada akhirnya satu garis lurus disambut bunyi “beep…” panjang muncul di akhir trek, mengisi ruangan seperti r<i>equiem</i> yang tidak pernah minta untuk ditulis. Jadi siapa yang mati? Si penyintas? Si pelukis trauma pada diri penyintas? Atau trauma itu sendiri? Jawabannya entah, simpulkan sendiri. Asal jangan bikin tali simpul bunuh diri. Tapi isian solo gitarnya seindah sayatan di pergelangan tangan. Catatan: peringatan pemicu.</p><p style=\"margin-bottom: 1rem; color: rgb(0, 0, 0); font-family: &quot;Helvetica LT Std&quot;, sans-serif; font-size: 16px; text-align: justify;\">Di nomor ini Dongker tak merasa besar kepala seperti sebelumnya, karena “Bertaruh Pada Api” menuai antusiasme tinggi saat rilis, yang mana memang paten dalam departemen lirik. Namun hal itu seakan menjadi bensin untuk hampir tujuh belas trek di <i>Ceriwis Necis</i> diambil alih oleh Delphi. Itu yang membuat saya tak sanggup dengar sampai habis dulu. Kali ini porsinya memperlihatkan betapa bijaknya untuk tidak menjadi impulsif. Berbuah hasil nomor patah hati, “Metafora Berpelukan” dengan level matang paten. Kempuh ranum, seperti buah yang jatuh tepat waktu, bukan yang dipetik paksa sebelum siap.</p><p style=\"margin-bottom: 1rem; color: rgb(0, 0, 0); font-family: &quot;Helvetica LT Std&quot;, sans-serif; font-size: 16px; text-align: justify;\">Anjing, aku lelah, anjing. Tak perlu tanda seru, hanya diucap lirih penuh harap yang sudah lama tidak bersuara. Saya punya hubungan cinta dan benci dengan kegiatan ziarah kubur. Mengingatkan pada kisah seorang wanita paruh baya yang kerap resah perihal budaya mudik hari raya. “Takbir Terdengar Kejam” mewakili itu. Mulai dari ongkos hingga jarak, serta tetek bengek lainnya. Kenapa saya punya perasaan itu dengan ziarah? Makam ibunya di sana. Ini pulang, bukan sebatas pulang.<br></p><p style=\"margin-bottom: 1rem; color: rgb(0, 0, 0); font-family: &quot;Helvetica LT Std&quot;, sans-serif; font-size: 16px;\">&nbsp;</p><h5 style=\"margin-bottom: 0.5rem; font-family: &quot;Helvetica LT Std&quot;, sans-serif; font-weight: bold; line-height: 25px; color: rgb(0, 0, 0); font-size: 20px; text-align: justify;\"><i><span style=\"font-weight: 400;\">‘Dan takbir terdengar kejam</span></i><i><span style=\"font-weight: 400;\"><br></span></i><i><span style=\"font-weight: 400;\">Di penghujung jalan</span></i><i><span style=\"font-weight: 400;\"><br></span></i><i><span style=\"font-weight: 400;\">Aku pun amat menyesal</span></i><i><span style=\"font-weight: 400;\"><br></span></i><i><span style=\"font-weight: 400;\">Karena tak bisa pulang’ — “Takbir Terdengar Kejam”<br></span></i></h5><p style=\"margin-bottom: 1rem; color: rgb(0, 0, 0); font-family: &quot;Helvetica LT Std&quot;, sans-serif; font-size: 16px;\">&nbsp;</p><p style=\"margin-bottom: 1rem; color: rgb(0, 0, 0); font-family: &quot;Helvetica LT Std&quot;, sans-serif; font-size: 16px; text-align: justify;\">Nomor yang mampu meluluhlantakkan siapapun karena kemiskinan struktural, khususnya <em>middle class</em> yang terlalu sadar benci terhadap negara. Sekaligus diperas bayar pajak dan birokrasi lainnya yang mencekik, kemudian dilepeh seakan wujudnya hanya cameo di film kelas B yang tak layak dapat kredit di akhir. Bangsatnya, kenapa sepersonal ini? Wanita paruh baya itu adalah seorang ibu dari bajingan kepala obat yang jemarinya sedang beradu dengan tuts keyboard demi resensi ini tuntas. <i>Naskleng!</i></p><p style=\"margin-bottom: 1rem; color: rgb(0, 0, 0); font-family: &quot;Helvetica LT Std&quot;, sans-serif; font-size: 16px; text-align: justify;\">Judul albumnya diambil dari tulisan dalam buku yang ditemukan Arno, karya Herry Sutresna. <i>Melankolia Radikal</i>. Dua kata yang terasa seperti diagnosis sekaligus manifesto bagi siapapun yang hidup di negeri ini dengan mata terbuka dan perut penuh kemuakan yang tidak tahu harus dikeluarkan lewat mana selain menyetel ini keras-keras sampai spesialis THT dan kejiwaan perlu turun tangan. Ya, saya tak heran jika penjualan benzodiazepin melonjak di rezim si Gendut Tolol hari ini.</p><p style=\"margin-bottom: 1rem; color: rgb(0, 0, 0); font-family: &quot;Helvetica LT Std&quot;, sans-serif; font-size: 16px; text-align: justify;\">Satu hal yang belum kena sorot adalah sampul bergambar muka muda yang menyerupai seseorang, hasil karya Agan Harahap yang beberapa tahun lalu sudah bikin heboh dan kini dipakai Dongker sebagai tamparan yang dibalut senyum sinis. Itu sih kata orang. Bagi saya ini hanya seru-seruan bak peluru nyasar. Kurang tepat sasaran. Iron Reagan melakukan ini dengan artwork merchandise Trump menembak kepalanya sendiri. Sex Pistols dengan foto Ratu Elizabeth II untuk cover <i>God Save The Queen</i> (1977). Malangnya tak ada bait lirik yang eksplisit maupun implisit menunjuk si figur tersebut. Akan lebih paripurna bila ada bait “Joko Wibodo… Jack Sparrow dari Oslo”, misalnya. Ah, lagipula siapa peduli ocehan ini.</p><p style=\"margin-bottom: 1rem; color: rgb(0, 0, 0); font-family: &quot;Helvetica LT Std&quot;, sans-serif; font-size: 16px; text-align: justify;\">“Nirimajinasi” yang menggaet Cholil Mahmud tak terlalu mampu menancap. Tak apa lah. Referensi <em>Animal Farm</em> karya George Orwell dicatut. Atau ini buku lain? Koreksi jika salah… Berkaitan juga dengan lagu Efek Rumah Kaca “Jangan Bakar Buku”. Di <i>Animal Farm</i>, tembok kandang tempat ‘Tujuh Perintah’ ditulis terus-menerus diubah diam-diam, dan tidak ada yang berani protes karena lupa atau takut.. atau keduanya.</p><p style=\"margin-bottom: 1rem; color: rgb(0, 0, 0); font-family: &quot;Helvetica LT Std&quot;, sans-serif; font-size: 16px; text-align: justify;\">Di negeri ini, sejarah kekerasan negara juga terus digosok pelan-pelan sampai generasi baru tidak tahu apa yang terjadi di Semanggi, di Trisakti, di ‘98. Bu Sumarsih adalah satu dari sedikit yang menolak ikut lupa. Ia berdiri sendirian di depan tembok itu setiap minggu, mengingatkan bahwa perintah aslinya belum pernah dihapus dari ingatan. Bu Sumarsih masih di depan istana tiap Kamis dan itu adalah bentuk perlawanan paling keras kepala yang tak ada di kisah fabel Orwell. Trek selanjutnya malah tak membekas sama sekali seperti judulnya, “Nyaris Sempurna, Sedikit Cacat”.</p><p style=\"margin-bottom: 1rem; color: rgb(0, 0, 0); font-family: &quot;Helvetica LT Std&quot;, sans-serif; font-size: 16px; text-align: justify;\">Saya lebih suka komposisi balada bertajuk “Kisah Sedih Kontemporer (Air &amp; Api)”, trek luluh lantak lebur hancur dan mungkin sekaligus <i>homage</i> bagi Naif. Ada nuansa <i>‘Paloh Pop’</i> sejak awal, entah ini hanya perasaan lalu tebak asal atau benar adanya. Namun, detail kecil liukan vokal Arno di bait awal menjelaskan hal ini. Dipoles cantik oleh <em>outro</em> bagian <em>chorus</em> “Air &amp; Api” milik Naif dengan jembatan gantung pantang goyah yang hasilnya mulus dan kokoh tak terdengar dipaksakan. <i>Homage</i> bagi Naif. Kolaborasi dengan Cholil. Mengingatkan pada chorus sebuah repertoar grup melodic punk asal Bandung, Sweet Punch For Kids, belasan tahun lalu. Biarpun tak segamblang di nomor ini.</p><h5 style=\"margin-bottom: 0.5rem; font-family: &quot;Helvetica LT Std&quot;, sans-serif; font-weight: bold; line-height: 25px; color: rgb(0, 0, 0); font-size: 20px; text-align: justify;\"><i><span style=\"font-weight: 400;\">‘Setuju dengan Efek Rumah Kaca</span></i></h5><h5 style=\"margin-bottom: 0.5rem; font-family: &quot;Helvetica LT Std&quot;, sans-serif; font-weight: bold; line-height: 25px; color: rgb(0, 0, 0); font-size: 20px; text-align: justify;\"><i><span style=\"font-weight: 400;\">Haruskah kuping kita melayu</span></i></h5><h5 style=\"margin-bottom: 0.5rem; font-family: &quot;Helvetica LT Std&quot;, sans-serif; font-weight: bold; line-height: 25px; color: rgb(0, 0, 0); font-size: 20px; text-align: justify;\"><i><span style=\"font-weight: 400;\">Suka yang sendu-sendu’&nbsp; — “Overdramatic Fever”</span></i></h5><p style=\"margin-bottom: 1rem; color: rgb(0, 0, 0); font-family: &quot;Helvetica LT Std&quot;, sans-serif; font-size: 16px; text-align: justify;\">Isian synthesizer di “Penyesalan &gt; Kelahiran” mengingatkan album kolaborasi mereka dengan Jeje. Bedanya, ini lebih solid. Disimpan setelah “Lautan Bunga Warna Terang” yang sama-sama dinamis dalam aransemen melucuti keadaan. Dua nomor ini mungkin jadi penutupan personal bagi saya karena “Lamunan Ringan di Singapura” yang menarik Banda Neira sebagai kolaborator terdengar seperti musik folk era senja dua ribu belasan. Tak tahu apa yang bikin bosan. Saya cinta Banda Neira. Saya masih ingat terakhir kali menyaksikan mereka di Bandung sebelum bubar dan akhirnya balik lagi. Mungkin sudah benci jadi cengeng dengan gitar kopong yang digenjreng. Halah… taik!</p><p style=\"margin-bottom: 1rem; color: rgb(0, 0, 0); font-family: &quot;Helvetica LT Std&quot;, sans-serif; font-size: 16px; text-align: justify;\">Penutupnya pun mengingatkan diri ini pada kondisi Bandung sebelum memutuskan hijrah. Sentimentil namun hanya menimbulkan rasa kesal mengendap pada orang-orang tak jelas yang dianggap punya kredibilitas dalam hal tata kota, nyatanya? Nihill. Nol besar.&nbsp; “Lagu Selepas Hujan” memicu satu kalimat yang sudah lama ingin dikeluarkan. Baiklah. <em>Bapa Aing?</em> Saya lebih suka dengan panggilan Bapak Anjing! Sialnya, kedua anjing saya di rumah, kelakuannya lebih menggemaskan daripada Demit Mulyadi. Saya yakin banyak yg benci Dongker karena entah sekedar ikut-ikutan atau memang alergi musik jelek. Untuk alasan kedua masih bisa ditolerir dan saya ada di situ. Pergerakan mereka di akar rumput sangat gencar dan mungkin hal itu yang jadi pemicu betapa masifnya penggemar lintas generasi, lintas kelas, ditambah lirikal dan sonik mudah dicerna sekaligus <i>ngena </i>secara simultan. Semua egaliter ketika gerombolan keparat ini naik panggung.</p>"
+      "content": "Cerita terbaru dari studio dan toko Dug Press."
+    },
+    {
+      "slug": "bertemu-pembaca",
+      "title": "Bertemu para pembaca dan kolektor zine",
+      "date": "2 November 2026",
+      "image": "/images/news-3.jpg",
+      "status": "published",
+      "content": "Cerita terbaru dari studio dan toko Dug Press."
+    },
+    {
+      "slug": "rilisan-baru-di-meja-kami",
+      "title": "Rilisan baru: Volume, Pasar Pleasure & 1000% Human",
+      "date": "25 Oktober 2026",
+      "image": "/images/news-4.jpg",
+      "status": "published",
+      "content": "Cerita terbaru dari studio dan toko Dug Press."
     }
-  ],
-  "upcomingEvents": {
-    "enabled": true,
-    "title": "Upcoming Events",
-    "text": "ZINE Fest Tokyo & ZINE Festa Typo. Tokyo, Jepang — 9 Januari 2027 - Oxford Fine Press Book Fair. Oxford, Inggris — 1–2 Mei 2027"
-  }
+  ]
 }
