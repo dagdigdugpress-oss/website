@@ -1,38 +1,72 @@
 import Link from "next/link";
+import { footer, social } from "@/lib/data";
+
+const defaultShop = [
+  { label: "All Books", href: "/collections/all-books" },
+  { label: "Merch", href: "/collections/merch" },
+];
+
+const defaultInfo = [
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+  { label: "Service", href: "/service" },
+  { label: "Distribution", href: "/distribution" },
+  { label: "Terms", href: "/terms" },
+  { label: "News", href: "/news" },
+];
+
+const defaultSocial = [
+  { label: "Instagram", url: "https://instagram.com" },
+  { label: "Pinterest", url: "https://pinterest.com" },
+  { label: "TikTok", url: "https://tiktok.com" },
+  { label: "X", url: "https://x.com" },
+];
 
 export default function Footer() {
+  const shopLinks = footer?.shopLinks && footer.shopLinks.length > 0 ? footer.shopLinks : defaultShop;
+  const infoLinks = footer?.infoLinks && footer.infoLinks.length > 0 ? footer.infoLinks : defaultInfo;
+  const socialLinks = social && social.length > 0 ? social : defaultSocial;
+
   return (
     <footer className="site-footer">
       <div className="footer-cols">
         <div>
           <h3>Shop</h3>
           <ul>
-            <li><Link href="/collections/all-books">All Books</Link></li>
-            <li><Link href="/collections/merch">Merch</Link></li>
+            {shopLinks.map((l) => (
+              <li key={`${l.href}-${l.label}`}>
+                <Link href={l.href}>{l.label}</Link>
+              </li>
+            ))}
           </ul>
         </div>
         <div>
           <h3>Info</h3>
           <ul>
-            <li><Link href="/about">About</Link></li>
-            <li><Link href="/contact">Contact</Link></li>
-            <li><Link href="/distribution">Distribution</Link></li>
-            <li><Link href="/terms">Terms</Link></li>
-            <li><Link href="/news">News</Link></li>
+            {infoLinks.map((l) => (
+              <li key={`${l.href}-${l.label}`}>
+                <Link href={l.href}>{l.label}</Link>
+              </li>
+            ))}
           </ul>
         </div>
         <div>
           <h3>Social</h3>
           <ul>
-            <li><a href="https://instagram.com" target="_blank" rel="noreferrer">Instagram</a></li>
-            <li><a href="https://pinterest.com" target="_blank" rel="noreferrer">Pinterest</a></li>
-            <li><a href="https://tiktok.com" target="_blank" rel="noreferrer">TikTok</a></li>
-            <li><a href="https://x.com" target="_blank" rel="noreferrer">X</a></li>
+            {socialLinks.map((s) => (
+              <li key={`${s.url}-${s.label}`}>
+                <a href={s.url} target="_blank" rel="noreferrer">
+                  {s.label}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
         <div>
           <h3>Newsletter</h3>
-          <p style={{ margin: "0 0 10px" }}>Berlangganan untuk kabar rilisan terbaru.</p>
+          <p style={{ margin: "0 0 10px" }}>
+            {footer?.newsletterText || "Berlangganan untuk kabar rilisan terbaru."}
+          </p>
           <a href="#newsletter" className="pill">Subscribe</a>
         </div>
       </div>
@@ -47,7 +81,7 @@ export default function Footer() {
             <span key={p}>{p}</span>
           ))}
         </div>
-        <span>© {new Date().getFullYear()} Dug Press</span>
+        <span>© {new Date().getFullYear()} {footer?.copyrightText || "Dug Press"}</span>
       </div>
     </footer>
   );

@@ -6,7 +6,7 @@ import Logo from "./Logo";
 import CartDrawer from "./CartDrawer";
 import { ProductCard } from "./ProductSection";
 import { useCart } from "./CartProvider";
-import { allProducts } from "@/lib/data";
+import { allProducts, navigation } from "@/lib/data";
 
 const Icon = {
   menu: (
@@ -33,11 +33,12 @@ const Icon = {
   ),
 };
 
-const menu = [
+const defaultMenu = [
   { href: "/collections/all-books", label: "All Books" },
   { href: "/collections/merch", label: "Merch" },
   { href: "/news", label: "News" },
 ];
+const menu = navigation && navigation.length > 0 ? navigation : defaultMenu;
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);

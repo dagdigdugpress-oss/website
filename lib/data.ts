@@ -60,13 +60,74 @@ export type UpcomingEvents = {
   text: string;
 };
 
+export type Contributor = {
+  id: string;
+  name: string;
+  role: string;
+  bio?: string;
+  link?: string;
+};
+
+export type PeopleSettings = {
+  aboutTitle?: string;
+  aboutContent?: string;
+  contributors?: Contributor[];
+  contactPhone?: string;
+  contactAddress?: string;
+  contactHours?: string;
+  contactNote?: string;
+};
+
+export type ServiceSettings = {
+  distributionTitle?: string;
+  distributionContent?: string;
+  collaborationTitle?: string;
+  collaborationContent?: string;
+  partnershipTitle?: string;
+  partnershipContent?: string;
+};
+
+export type NavLinkItem = {
+  label: string;
+  href: string;
+};
+
+export type FooterSettings = {
+  shopLinks?: NavLinkItem[];
+  infoLinks?: NavLinkItem[];
+  newsletterText?: string;
+  copyrightText?: string;
+};
+
+export type SocialLinkItem = {
+  label: string;
+  url: string;
+};
+
 export const formatPrice = (n: number) =>
   "Rp " + new Intl.NumberFormat("id-ID").format(n);
 
-export const settings = siteContent.settings;
-export const seo = siteContent.seo;
-export const hero = siteContent.hero as HeroSlot[];
-export const upcomingEvents = (siteContent as { upcomingEvents?: UpcomingEvents }).upcomingEvents;
+const rawContent = siteContent as unknown as {
+  settings: typeof siteContent.settings;
+  seo: typeof siteContent.seo;
+  hero: HeroSlot[];
+  upcomingEvents?: UpcomingEvents;
+  people?: PeopleSettings;
+  service?: ServiceSettings;
+  navigation?: NavLinkItem[];
+  footer?: FooterSettings;
+  social?: SocialLinkItem[];
+};
+
+export const settings = rawContent.settings;
+export const seo = rawContent.seo;
+export const hero = rawContent.hero;
+export const upcomingEvents = rawContent.upcomingEvents;
+export const people = rawContent.people;
+export const service = rawContent.service;
+export const navigation = rawContent.navigation;
+export const footer = rawContent.footer;
+export const social = rawContent.social;
 
 const rawAllBooks = siteContent.collections["all-books"] as Product[];
 export const dugPressBooks = siteContent.collections["dug-press-books"] as Product[];
