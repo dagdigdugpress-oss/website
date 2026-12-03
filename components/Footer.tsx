@@ -1,4 +1,5 @@
 import Link from "next/link";
+import JakartaClock from "./JakartaClock";
 import { footer, social } from "@/lib/data";
 
 const defaultShop = [
@@ -71,16 +72,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="footer-bottom">
-        <select className="select" aria-label="Negara / mata uang" defaultValue="id">
-          <option value="id">Indonesia (IDR Rp)</option>
-          <option value="sg">Singapore (SGD $)</option>
-          <option value="my">Malaysia (MYR RM)</option>
-        </select>
-        <div className="pay-icons" aria-label="Metode pembayaran">
-          {["VISA", "MASTERCARD", "QRIS", "GOPAY", "OVO", "BCA"].map((p) => (
-            <span key={p}>{p}</span>
-          ))}
-        </div>
+        <JakartaClock />
         <span>© {new Date().getFullYear()} {footer?.copyrightText || "Dug Press"}</span>
       </div>
     </footer>
