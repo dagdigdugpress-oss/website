@@ -38,7 +38,7 @@ const defaultMenu = [
   { href: "/collections/merch", label: "Merch" },
   { href: "/news", label: "News" },
   { href: "/about", label: "About" },
-  { href: "/service", label: "Service" },
+  { href: "/service", label: "Our Program" },
   { href: "/contact", label: "Contact" },
 ];
 const menu = navigation && navigation.length > 0 ? navigation : defaultMenu;
@@ -117,7 +117,7 @@ export default function Header() {
         </ul>
         <div className="menu-sub">
           <Link href="/about" onClick={closeAll}>About</Link>
-          <Link href="/service" onClick={closeAll}>Service</Link>
+          <Link href="/service" onClick={closeAll}>Our Program</Link>
           <Link href="/distribution" onClick={closeAll}>Distribution</Link>
           <Link href="/contact" onClick={closeAll}>Contact</Link>
         </div>

@@ -136,19 +136,113 @@ export default async function InfoPage({ params }: { params: Promise<{ page: str
         body: service?.partnershipContent || "Program kemitraan untuk festival buku, institusi, dan brand.",
       },
     ];
+    const programs = service?.programs ?? [];
+    // Diisi dari CMS (Our Program → Program List). Paragraf dipisah baris kosong:
+    // paragraf pertama = kalimat besar, sisanya = isi dua kolom.
+    const [lead, ...paragraphs] = (service?.programIntro || "")
+      .split(/\n\s*\n/)
+      .map((t) => t.trim())
+      .filter(Boolean);
+    const detailRows = (p: (typeof programs)[number]) =>
+      [
+        ["Peserta", p.audience],
+        ["Alat", p.tools],
+        ["Format", p.format],
+        ["Tempat", p.place],
+        ["Durasi", p.duration],
+      ].filter((r): r is [string, string] => Boolean(r[1]));
+
     return (
-      <section className="wrap" style={{ marginTop: 20, maxWidth: 960 }}>
-        <h1 className="section-title">Service</h1>
-        <div style={{ marginTop: 32, display: "grid", gap: 36 }}>
+      <div className="wrap about-page">
+        <h1 className="about-sr-only">Our Program</h1>
+
+        {/* ---------- Intro ---------- */}
+        <section className="about-intro">
+          <p className="about-brand">Our Program</p>
+          <div>
+            <p className="about-label">Program Kami</p>
+            {lead && <p className="about-lead">{lead}</p>}
+            {paragraphs.length > 0 && (
+              <div className="about-body">
+                <div>{paragraphs.slice(0, 1).map((t, i) => <p key={i}>{t}</p>)}</div>
+                <div>{paragraphs.slice(1).map((t, i) => <p key={i}>{t}</p>)}</div>
+              </div>
+            )}
+          </div>
+        </section>
+
+        {programs.length > 0 && (
+          <>
+            {/* ---------- Program index ---------- */}
+            <section className="about-team-head">
+              <h2 className="about-brand">Program</h2>
+              <ul className="about-team-index">
+                {programs.map((p) => (
+                  <li key={p.id}>
+                    <a href={`#${p.id}`}>{p.title}</a>
+                    <span>{p.subtitle}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            {/* ---------- Program detail: foto kiri, teks kanan ---------- */}
+            <section>
+              {programs.map((p) => {
+                const rows = detailRows(p);
+                return (
+                  <article key={p.id} id={p.id} className="about-member">
+                    {p.photo ? (
+                      <Image
+                        className="about-member-photo"
+                        src={p.photo}
+                        alt={p.title}
+                        width={800}
+                        height={1000}
+                        sizes="(max-width: 820px) 40vw, 33vw"
+                      />
+                    ) : (
+                      <div className="about-member-photo" aria-hidden />
+                    )}
+                    <div className="about-member-text">
+                      <h3>{p.title}</h3>
+                      {p.subtitle && <h4>{p.subtitle}</h4>}
+                      {p.description && <p>{p.description}</p>}
+                      {rows.length > 0 && (
+                        <dl className="program-details">
+                          {rows.map(([label, value]) => (
+                            <div key={label}>
+                              <dt>{label}</dt>
+                              <dd>{value}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </section>
+          </>
+        )}
+
+        {/* ---------- Distribution / Collaboration / Partnership ---------- */}
+        <section className="about-team-head program-blocks-head">
+          <h2 className="about-brand">Kerja Sama</h2>
+          <div />
+        </section>
+        <section>
           {blocks.map((b) => (
-            <div key={b.title} style={{ borderTop: "1px solid #e5e5e5", paddingTop: 20 }}>
-              <h2 className="section-title sm" style={{ marginBottom: 10 }}>{b.title}</h2>
-              <p style={{ fontSize: 16, lineHeight: 1.6, margin: 0 }}>{b.body}</p>
-              {b.extra && <p style={{ fontSize: 14, color: "var(--color-muted)", marginTop: 8 }}>{b.extra}</p>}
-            </div>
+            <article key={b.title} className="about-member program-block">
+              <h3 className="program-block-title">{b.title}</h3>
+              <div className="about-member-text">
+                <p>{b.body}</p>
+                {b.extra && <p className="program-block-extra">{b.extra}</p>}
+              </div>
+            </article>
           ))}
-        </div>
-      </section>
+        </section>
+      </div>
     );
   }
 

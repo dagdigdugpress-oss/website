@@ -10,7 +10,7 @@ const defaultShop = [
 const defaultInfo = [
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
-  { label: "Service", href: "/service" },
+  { label: "Our Program", href: "/service" },
   { label: "Distribution", href: "/distribution" },
   { label: "Terms", href: "/terms" },
   { label: "News", href: "/news" },

@@ -86,6 +86,21 @@ export type ServiceSettings = {
   collaborationContent?: string;
   partnershipTitle?: string;
   partnershipContent?: string;
+  programIntro?: string;
+  programs?: ProgramItem[];
+};
+
+export type ProgramItem = {
+  id: string;
+  title: string;
+  subtitle?: string;
+  description?: string;
+  photo?: string;
+  audience?: string;
+  tools?: string;
+  format?: string;
+  place?: string;
+  duration?: string;
 };
 
 export type NavLinkItem = {
