@@ -73,6 +73,7 @@ export type PeopleSettings = {
   aboutTitle?: string;
   aboutContent?: string;
   contributors?: Contributor[];
+  contactIntro?: string;
   contactPhone?: string;
   contactAddress?: string;
   contactHours?: string;

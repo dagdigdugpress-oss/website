@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { people, service, settings } from "@/lib/data";
+import { people, service, settings, social } from "@/lib/data";
 
 const PAGE_KEYS = [
   "about",
@@ -104,19 +104,80 @@ export default async function InfoPage({ params }: { params: Promise<{ page: str
   }
 
   if (page === "contact") {
+    // Diisi dari CMS (Contact Information). Paragraf intro dipisah baris kosong.
+    const [lead, ...paragraphs] = (people?.contactIntro || "")
+      .split(/\n\s*\n/)
+      .map((t) => t.trim())
+      .filter(Boolean);
+    // Beberapa nomor dipisah koma, mis. "0851... (Iyan), 0895... (Fahrul)"
+    const phones = (people?.contactPhone || "")
+      .split(",")
+      .map((t) => t.trim())
+      .filter(Boolean)
+      .map((label) => {
+        const digits = label.replace(/\D/g, "");
+        const wa = digits.startsWith("0") ? `62${digits.slice(1)}` : digits;
+        return { label, href: wa ? `https://wa.me/${wa}` : undefined };
+      });
+    const instagram = social?.find((s) => s.label.toLowerCase() === "instagram");
+    const igHandle = instagram?.url.replace(/\/+$/, "").split("/").pop();
+    const rows: { title: string; content: React.ReactNode }[] = [];
+    if (settings.contactEmail)
+      rows.push({
+        title: "Email",
+        content: <a href={`mailto:${settings.contactEmail}`}>{settings.contactEmail}</a>,
+      });
+    if (phones.length > 0)
+      rows.push({
+        title: "WhatsApp",
+        content: phones.map((p) => (
+          <span key={p.label} className="contact-line">
+            {p.href ? <a href={p.href} target="_blank" rel="noreferrer">{p.label}</a> : p.label}
+          </span>
+        )),
+      });
+    if (instagram && igHandle && !/instagram\.com$/i.test(igHandle))
+      rows.push({
+        title: "Instagram",
+        content: <a href={instagram.url} target="_blank" rel="noreferrer">@{igHandle}</a>,
+      });
+    if (people?.contactAddress) rows.push({ title: "Alamat", content: people.contactAddress });
+    if (people?.contactHours) rows.push({ title: "Jam Operasional", content: people.contactHours });
+
     return (
-      <section className="wrap" style={{ marginTop: 20, maxWidth: 820 }}>
-        <h1 className="section-title">Contact</h1>
-        <div style={{ marginTop: 28, display: "grid", gap: 12, fontSize: 16 }}>
-          <div><strong>Email:</strong> {settings.contactEmail}</div>
-          {people?.contactPhone && <div><strong>Telepon / WA:</strong> {people.contactPhone}</div>}
-          {people?.contactAddress && <div><strong>Alamat:</strong> {people.contactAddress}</div>}
-          {people?.contactHours && <div><strong>Jam Operasional:</strong> {people.contactHours}</div>}
-          <p style={{ margin: "8px 0 0", color: "var(--color-muted)" }}>
-            {people?.contactNote || "Kami membalas dalam 1–2 hari kerja."}
-          </p>
-        </div>
-      </section>
+      <div className="wrap about-page">
+        <h1 className="about-sr-only">Contact</h1>
+
+        {/* ---------- Intro ---------- */}
+        <section className="about-intro">
+          <p className="about-brand">Contact</p>
+          <div>
+            <p className="about-label">Hubungi Kami</p>
+            {lead && <p className="about-lead">{lead}</p>}
+            {paragraphs.length > 0 && (
+              <div className="about-body">
+                <div>{paragraphs.slice(0, 1).map((t, i) => <p key={i}>{t}</p>)}</div>
+                <div>{paragraphs.slice(1).map((t, i) => <p key={i}>{t}</p>)}</div>
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* ---------- Detail kontak ---------- */}
+        <section className="about-team-head program-blocks-head">
+          <h2 className="about-brand">Kontak</h2>
+          <div />
+        </section>
+        <section>
+          {rows.map((r) => (
+            <article key={r.title} className="about-member program-block">
+              <h3 className="program-block-title">{r.title}</h3>
+              <div className="about-member-text contact-value">{r.content}</div>
+            </article>
+          ))}
+        </section>
+        {people?.contactNote && <p className="contact-note">{people.contactNote}</p>}
+      </div>
     );
   }
 

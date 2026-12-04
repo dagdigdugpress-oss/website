@@ -4,7 +4,7 @@
     "siteUrl": "https://www.dugpress.com/",
     "brandStatement": "Publishing Ideas, Preserving Movements.",
     "adminWhatsapp": "087800097792",
-    "contactEmail": "halo@dugpress.id",
+    "contactEmail": "dag.dig.dug.press@gmail.com",
     "wholesaleEmail": "wholesale@dugpress.id",
     "bankName": "BCA",
     "bankAccount": "1234567890",
@@ -60,8 +60,9 @@
         "photo": "/images/team-dewi.jpg"
       }
     ],
-    "contactPhone": "",
-    "contactAddress": "",
+    "contactIntro": "Mau kolaborasi, titip jual, mengundang kami untuk workshop, atau sekadar ngobrol soal zine? Hubungi kami.\n\nKami terbuka untuk kolaborasi program seperti Diskuzine dan Klasifikazine, kerja sama konsinyasi untuk toko kamu, sampai dukungan sponsor dan partnership.\n\nUntuk pertanyaan seputar pesanan dan rilisan, kamu juga bisa menghubungi kami lewat WhatsApp atau DM Instagram.",
+    "contactPhone": "085161130039 (Iyan), 0895635966612 (Fahrul)",
+    "contactAddress": "Purwokerto, Banyumas, Jawa Tengah",
     "contactHours": "Senin–Jumat, 10.00–17.00 WIB",
     "contactNote": "Kami membalas dalam 1–2 hari kerja."
   },
@@ -188,7 +189,7 @@
   "social": [
     {
       "label": "Instagram",
-      "url": "https://instagram.com"
+      "url": "https://instagram.com/dug___press"
     }
   ],
   "seo": {
