@@ -3,7 +3,6 @@ import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import Newsletter from "@/components/Newsletter";
 import { CartProvider } from "@/components/CartProvider";
 import { ScrollController } from "@/components/ScrollEffects";
 import { seo } from "@/lib/data";
@@ -42,7 +41,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <ScrollController />
           <Header />
           <main>{children}</main>
-          <Newsletter />
           <Footer />
         </CartProvider>
       </body>
